@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.20261227.0
 
 ### Security
 - `msgpack` floor raised to 1.2.3 on Python 3.10 and newer, for the crash and memory-leak advisories GHSA-6v7p-g79w-8964 and GHSA-j586-36cw-2gc2. Python 3.8 and 3.9 keep the old floor because no fixed release supports them.
