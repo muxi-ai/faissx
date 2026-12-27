@@ -262,7 +262,7 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
             )
 
             # Log the raw response for debugging
-            logger.debug(f"Server response: {response}")
+            logger.debug("Server response: %s", response)
 
             # Parse response to get index ID
             self.index_id = self._parse_server_response(response, self.name)
@@ -348,6 +348,15 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
         """
         logger.debug(f"Adding {len(vectors)} vectors to remote index {self.index_id}")
 
+        # Mirror local-mode behavior: scalar quantizers require training, so
+        # train on the first vectors added when the index is untrained.
+        if not self.is_trained:
+            result = client.train_index(self.index_id, vectors)
+            if isinstance(result, dict) and result.get("success", False):
+                self.is_trained = True
+            else:
+                logger.warning(f"Training remote index {self.index_id} failed: {result}")
+
         # Get batch size parameter
         batch_size = self.get_parameter('batch_size')
         if batch_size <= 0:
@@ -375,7 +384,7 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
         result = client.add_vectors(self.index_id, vectors)
 
         # Log response
-        logger.debug(f"Server response: {result}")
+        logger.debug("Server response: %s", result)
 
         # Update local tracking if addition was successful
         if isinstance(result, dict) and result.get("success", False):
@@ -554,7 +563,7 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
         result = client.search(self.index_id, query_vectors=query_vectors, k=internal_k)
 
         # Log response
-        logger.debug(f"Server response: {result}")
+        logger.debug("Server response: %s", result)
 
         n = query_vectors.shape[0]  # Number of query vectors
 
@@ -746,7 +755,7 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
             response = client.range_search(self.index_id, query_vectors, radius)
 
             # Log response
-            logger.debug(f"Range search server response: {response}")
+            logger.debug("Range search server response: %s", response)
 
             # Initialize default return values
             n = query_vectors.shape[0]
@@ -852,7 +861,7 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
             )
 
             # Log the raw response for debugging
-            logger.debug(f"Server response: {response}")
+            logger.debug("Server response: %s", response)
 
             # Parse response
             if isinstance(response, dict):
@@ -878,7 +887,7 @@ class IndexScalarQuantizer(FAISSxBaseIndex):
             )
 
             # Log the raw response for debugging
-            logger.debug(f"Server response: {response}")
+            logger.debug("Server response: %s", response)
 
             # Parse response
             if isinstance(response, dict):
