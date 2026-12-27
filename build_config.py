@@ -42,7 +42,9 @@ VALID_BUILD_VARIANTS = {"cpu", "gpu"}
 COMMON_DEPENDENCIES = [
     "numpy>=1.24.0",
     "pyzmq>=26.0.3",
-    "msgpack>=1.0.8",
+    # 1.2.3 fixes two denial-of-service advisories but needs Python 3.10+.
+    'msgpack>=1.2.3; python_version >= "3.10"',
+    'msgpack>=1.0.8; python_version < "3.10"',
 ]
 
 DEV_DEPENDENCIES = [
