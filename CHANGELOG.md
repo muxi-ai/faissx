@@ -5,6 +5,7 @@
 ### Security
 - `msgpack` floor raised to 1.2.3 on Python 3.10 and newer, for the crash and memory-leak advisories GHSA-6v7p-g79w-8964 and GHSA-j586-36cw-2gc2. Python 3.8 and 3.9 keep the old floor because no fixed release supports them.
 - CI and release workflows: `pip` 26.3.1 (from 25.0.1, six advisories) and current `build` tooling, with every GitHub Action pinned to a commit SHA.
+- A malformed `faissx_API_KEYS` entry no longer writes the API key to the log. The error now names the position of the entry.
 - Dependabot now checks Python dependencies and GitHub Actions weekly.
 
 ## 0.20260708.0
