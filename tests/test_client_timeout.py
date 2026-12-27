@@ -97,8 +97,6 @@ def _run_global_timeout_test():
     """Test that the global TIMEOUT is used when no specific timeout is set."""
     print("\n===== Testing Global TIMEOUT Usage =====")
 
-    # Import and declare global TIMEOUT
-    from faissx.client.timeout import TIMEOUT
     global TIMEOUT
 
     # Save original TIMEOUT value
