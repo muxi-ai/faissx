@@ -163,7 +163,7 @@ def load_api_keys_from_env() -> None:
         loaded_count = 0
 
         # Process each key:tenant pair individually
-        for pair in pairs:
+        for position, pair in enumerate(pairs, start=1):
             # Skip empty pairs that might result from trailing commas or extra spaces
             # This makes the parsing more forgiving of common formatting mistakes
             pair = pair.strip()
@@ -173,8 +173,10 @@ def load_api_keys_from_env() -> None:
             # Validate the expected key:tenant format before attempting to parse
             # This provides better error messages than a generic split failure
             if ENV_PAIR_SEPARATOR not in pair:
+                # Never include the pair itself: this message is logged and the
+                # pair contains an API key
                 raise ValueError(
-                    f"Invalid pair format '{pair}' - expected 'key:tenant'"
+                    f"Invalid format in pair {position} - expected 'key:tenant'"
                 )
 
             # Split on first colon only, in case tenant IDs contain colons
@@ -186,7 +188,7 @@ def load_api_keys_from_env() -> None:
             # Validate that both key and tenant are non-empty after stripping
             # Empty values would create security vulnerabilities or lookup failures
             if not key or not tenant:
-                raise ValueError(f"Empty key or tenant in pair '{pair}'")
+                raise ValueError(f"Empty key or tenant in pair {position}")
 
             # Store the validated mapping in the global authentication dictionary
             # This overwrites any existing mapping for the same key (last one wins)
